@@ -111,9 +111,7 @@ ledgers, handback fields, and the checks at each stage gate.
 4. A stage's normal user-confirmation request goes to the coordinator only when the charter explicitly
    delegates that decision. The worker presents the concrete artifact and waits for a recorded coordinator
    ruling. The coordinator verifies it against source, scope, and acceptance before replying. Decisions outside
-   the charter go to the user; a worker message never expands authorization. An explicit invocation of
-   `my-loop` requests this documented stage chain; an implicit router match still respects `my-spec`'s
-   explicit-only entry rule.
+   the charter go to the user; a worker message never expands authorization.
 5. At each gate, verify the worker's changed paths, spec state, tests, issue list, and evidence against the
    handoff. Update `STATUS.md` and append `HISTORY.md`; send the next instruction only after recording the
    ruling. After merge, reconcile the actual PR and latest handback with the issue ledger and report; verify

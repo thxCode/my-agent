@@ -31,12 +31,10 @@ per `~/.agents/skills/my-workflow/references/writing-style.md` (80% ASD-STE100).
 
 ## Explicit-only entries
 
-`my-advisory`, `my-debug`, `my-refine`, `my-spec`, and `my-triage` preserve their original user-only invocation
-policy. If this router was selected implicitly, do not read or enter one of those skills unless the user already
-invoked that skill explicitly through the current host, or explicitly invoked `my-loop` for its documented
-`my-spec` stage chain. Recommend the host's explicit skill syntax and stop at that boundary. An implicit
-`my-loop` match does not bypass this rule. Once explicitly started, the selected workflow may follow its
-documented downstream transitions.
+`my-advisory`, `my-debug`, `my-refine`, and `my-triage` preserve their original user-only invocation policy. If
+this router was selected implicitly, do not read or enter one of those skills unless the user already invoked
+that skill explicitly through the current host. Recommend the host's explicit skill syntax and stop at that
+boundary. Once explicitly started, the selected workflow may follow its documented downstream transitions.
 
 ## Runtime boundary
 

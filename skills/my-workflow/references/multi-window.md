@@ -1,6 +1,6 @@
 # Multi-window coordination — portable contract
 
-Shared by `my-crew`, `my-handoff`, and `my-build team`. This file defines durable communication rules; the
+Shared by `my-crew`, `my-handoff`, `my-loop`, and `my-build team`. This file defines durable communication rules; the
 version-matched `orca-cli` and `orchestration` skills define command syntax.
 
 ## Channel selection

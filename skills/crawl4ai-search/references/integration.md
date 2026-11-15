@@ -15,8 +15,8 @@ crwl <url> -o md-fit -O <scratch>/<slug>.md          # or add: -f templates/filt
 Then extract the cited evidence from the saved file and return it as a finding (worker still **returns** data; the
 orchestrator owns state). Keep `WebSearch` for discovering links and **DeepWiki MCP** for software-ecosystem questions.
 
-Why it fits auto-research's cost governor: crwl does HTML→markdown **locally**, so the fetch spends **no Claude API
-budget** — only the distilled `md-fit` the worker reads counts. It is a token/cost reducer, not an addition.
+Why it fits auto-research's cost governor: crwl does HTML→markdown **locally**, so the fetch spends **no model
+tokens** — only the distilled `md-fit` the worker reads counts.
 
 Do **not** use `-q` / LLM extraction here by default — they need a configured LLM provider and add cost. Stick to the
 deterministic, free `md-fit` + BM25 path.

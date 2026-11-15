@@ -1,6 +1,6 @@
 # Filing an issue
 
-Read by any `my-*` stage that finds a problem while testing or verifying — `my-build`, `my-crew`, `my-ship`.
+Read by any `my-*` stage that finds a problem while testing or verifying — `my-build`, `my-crew`, `my-loop`.
 This is the **producing** side; `resolve-issue.md` is the consuming side.
 
 The thing this page exists to stop is not a sloppy issue. It is a **well-written issue about a problem nobody

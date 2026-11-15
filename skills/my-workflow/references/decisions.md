@@ -2,7 +2,7 @@
 
 Shared by `my-spec` Phase 3 and `my-plan` Phase 3. Apply it at every fork that shapes the spec or the design
 — what to build, which approach, which boundary. Its last section, *Overturning a decision that is already
-written down*, is also read by `my-build` Phase 3.6, `team-lane.md` and `multi-window.md`.
+written down*, is also read by `my-build` Phase 3.6, `team-lane.md`, and `roles/task-worker.md`.
 
 The failure this exists to prevent: the user states a preference, you agree with it, and the spec locks in the
 option that is cheapest to build and most expensive to own. Agreement arrived at by mirroring is worth nothing;

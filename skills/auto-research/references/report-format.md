@@ -14,7 +14,7 @@ appearance.
 
 ## Output language (non-negotiable)
 
-Write the entire report in the **user's configured language** (per `CLAUDE.md` / user config — e.g. Chinese):
+Write the entire report in the **user's configured language**:
 all prose, headings, the executive bottom-line, tables, the conclusion, and the Related Questions. Keep in their
 original form — source titles, URLs, quoted source text, proper nouns, and technical identifiers / code (matching
 the user's "technical terms stay in their original form" rule). The skeleton headings below are illustrative

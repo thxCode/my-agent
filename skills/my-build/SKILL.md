@@ -228,11 +228,8 @@ Depth matches the task's risk:
         ordered?
    4. **Kick off the cross-check (gated, background) — apply `crosscheck`.** Confirm through the selected
       route that no earlier review is still in flight, then background **one** branch review over the whole
-      build diff. **Once, never per task.** It runs while the two axes do. In the reviewer brief, state: if
-      Serena is available and supports the file, confirm its active project matches the review checkout. If it
-      matches, verify callers and contracts with exposed read-only Serena tools. Otherwise, fall back silently
-      to available GitNexus and DeepWiki tools, then `grep`/`find`. NEVER configure, activate, or install Serena
-      during review; reviewers are read-only.
+      build diff. **Once, never per task.** It runs while the two axes do. Include Heavy review's Serena
+      reviewer-brief rules.
       Gate skip / neither tool available → note it and skip.
    5. **Barrier & address findings.** Collect all three, using the selected route's status/result mechanism for
       the cross-check; the barrier clears only once every worker this phase started has reported **and** been

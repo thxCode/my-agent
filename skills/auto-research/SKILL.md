@@ -85,8 +85,8 @@ viewpoints). Independent means a finding on one does not change what you would s
 dimension that depends on another's answer belongs in a later round, not this list. Append each to
 `directions.json`.
 
-**1.5 — Mode gate (the plan checkpoint).** This is the auto-research analog of Claude Code's plan-mode exit: the
-plan now exists (the dimensions) but **no outbound retrieval has happened yet**. Present a compact research plan,
+**1.5 — Mode gate (the plan checkpoint).** The plan now exists (the dimensions) but **no outbound retrieval has
+happened yet**. Present a compact research plan,
 then let the user choose how it runs. **Skip this gate** — defaulting to **auto** — only when `approval=` was
 pre-set in `args`, when `mode=long-run`, or when `AskUserQuestion` isn't available (headless); note the chosen
 mode in the first digest either way.
@@ -117,8 +117,8 @@ tool is available**; otherwise launch **N concurrent `Agent` subagents** (genera
 and **returns** findings as structured objects — it does **not** write any state file. **Prefer `crawl4ai-search`
 over `WebFetch`** when a hit is JavaScript-rendered, content-dense, or `WebFetch` came back noisy/empty:
 `crwl <url> -o md-fit -O <scratch>/<slug>.md` (add `-f templates/filter_bm25.yml` with the dimension as `query:`),
-then lift the cited evidence from that file. crawl4ai does HTML→markdown **locally**, so the fetch spends no Claude
-API budget — it aligns with the cost governor rather than fighting it. Stay on this no-LLM path; don't use `-q` /
+then lift the cited evidence from that file. crawl4ai does HTML→markdown **locally**, so the fetch spends no model
+tokens — it aligns with the cost governor rather than fighting it. Stay on this no-LLM path; don't use `-q` /
 LLM extraction here (they need a configured provider and add cost). The orchestrator validates and
 **merges** them into `findings.jsonl`. Findings schema (see `references/verification.md`):
 `{finding_id, dimension, round, claim, evidence, source_url, source_quote, confidence, status:"unverified"}`.
@@ -167,7 +167,7 @@ timeout; if every worker fails or nothing is found, stop with `all_agents_failed
 **6 — Minimum-evidence gate, then synthesize.** If there are **zero `verified` findings**, write **no report** —
 return a failure/partial digest naming the stop reason. Otherwise synthesize the **Perplexity-style report** per
 `references/report-format.md` and write it to `<cwd>/.claude/reports/<title>.md` (versioned if needed).
-**Write the report in the user's configured language** (per `CLAUDE.md` / user config — e.g. Chinese), keeping
+**Write the report in the user's configured language**, keeping
 source titles, URLs, and proper nouns / technical identifiers in their original form.
 **Binding rule:** every inline `[n]` citation maps to a `verified` `finding_id`; introduce **no** material claim
 that isn't backed by a verified finding. If you stopped on `soft`/`cost_ceiling`, mark coverage incomplete and

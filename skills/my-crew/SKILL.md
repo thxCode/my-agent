@@ -79,6 +79,7 @@ native agent facility. The window must report the role's result; merely starting
 - Process and acknowledge complete delivery batches. Continue until every expected Dispatch settles.
 - Verify each worker result against its Task criteria. A review-only worker reports findings; it does not grant
   the coordinator permission to edit.
+- If a worker hits context pressure, apply `~/.agents/skills/my-workflow/references/compaction.md`.
 - **A finding that becomes a GitHub issue carries its provenance** — read
   `~/.agents/skills/my-workflow/references/filing-an-issue.md`. This matters more here than in a single window:
   a worker reports a *conclusion*, and by the time it reaches the coordinator the run that produced it is gone,
