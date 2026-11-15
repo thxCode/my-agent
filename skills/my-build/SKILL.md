@@ -19,7 +19,14 @@ project instruction files, and surrounding code. **Verify before you commit.**
   comments, commits, docs) follow the project's conventions; talk to the user in their configured language.
 - **Style.** Write everything a human reads — the conversation with the user included — per
   `~/.agents/skills/my-workflow/references/writing-style.md` (80% ASD-STE100).
-- **Source lookup.** Read/trace source: **GitNexus** (if available) → **DeepWiki** → `grep`/`find`.
+- **Source lookup.** If Serena is available and supports the file, prefer its Language Server Protocol (LSP) tools for symbol lookup.
+  Before calling Serena, check whether the active session exposes Serena Model Context Protocol (MCP) tools under the host's naming.
+  If Serena is available and supports the file, confirm its active project matches the target checkout.
+  If activation is needed or that checkout cannot be confirmed, use the silent fallback.
+  If Serena is available, supports the file, and matches the checkout, use `get_symbols_overview`, `find_symbol`, and `find_referencing_symbols` for definitions, signatures, and callers.
+  If GitNexus is available, use it for repository-wide graph and flow exploration.
+  If Serena is unavailable or unsupported for the file, fall back silently to available GitNexus, DeepWiki, then `grep`/`find`.
+  NEVER configure, activate, or install Serena mid-build; it is optional.
 
 ## Phase 1 — Resolve the target
 
@@ -73,7 +80,7 @@ project instruction files, and surrounding code. **Verify before you commit.**
 
    | Task nature | Skill |
    | --- | --- |
-   | Refactor (rename/extract/split/move) | `gitnexus-refactoring` **first** (if available) |
+   | Refactor (rename/extract/split/move) | If `gitnexus-refactoring` is available, load it first. If Serena is available and supports the file, inspect symbols and callers with `find_symbol` and `find_referencing_symbols`. |
    | API / interface design | `api-and-interface-design` |
    | Risk item (flagged in target) | `crosscheck` — its spend gate already names a risk-flagged target |
    | Frontend / UI | `frontend-ui-engineering` |
@@ -88,7 +95,8 @@ project instruction files, and surrounding code. **Verify before you commit.**
 
 Do **one** pending task from the task list:
 
-1. Read its acceptance criteria; load relevant existing code, patterns, types. On the **first** task, if
+1. Read its acceptance criteria; load relevant existing code, patterns, types. If Serena is available and supports
+   the file, inspect target symbol definitions, signatures, and callers with LSP tools. On the **first** task, if
    `Status:` is still `Planned` (spec) / `Diagnosed` (debug), flip it to `Building` — saved with the task in 5.2.
 2. **TDD:** failing test (RED) → minimum to pass (GREEN) → full suite (regressions) → build.
 3. **Conform:** follow Code Style & Boundaries plus applicable project instructions; match surrounding code; run lint/format (from
@@ -101,7 +109,10 @@ Do **one** pending task from the task list:
      never instead: the smallest diff in the wrong place is a second bug.
    - **Simplify anti-patterns** — deep nesting → guard clauses / extract; long function → split by
      responsibility; nested ternary → if/else; generic names → descriptive; duplicated logic → shared function;
-     dead code → remove after confirming.
+     dead code → remove after confirming. If Serena is available and supports the file, inspect references with
+     `find_referencing_symbols` before deletions or shared-signature changes. For signature changes, update
+     affected callers and preserve required compatibility. Before deletion, check dynamic and external
+     consumers; an empty reference list alone does not prove code is unused.
    - **Never simplify away** — input validation, data-loss-preventing error handling, security, accessibility,
      explicitly requested features.
    - **Heavy/at-scale simplification** → raise it as a finding in the Phase 5 review instead of widening the
@@ -163,7 +174,12 @@ Depth matches the task's risk:
    diff (uncommitted until Phase 5) — select the route per `crosscheck`. Collect it **before committing this task** and reconcile per `crosscheck` (spot-check findings, **STOP and ask which to fix**, never
    auto-apply). This per-task heavy review is the **exception** to crosscheck's one-turn-per-stage ceiling
    — one review per heavy task, never concurrent. At the same threshold, if `gitnexus-impact-analysis` is
-   available, run one round on the changed symbols (what depends on them, what could break).
+   available, run one round on the changed symbols (what depends on them, what could break). If Serena is
+   available and supports the file, check changed symbol callers with `find_referencing_symbols`. In the
+   reviewer brief, state: if Serena is available and supports the file, confirm its active project matches the
+   review checkout. If it matches, verify callers and contracts with exposed read-only Serena tools. Otherwise,
+   fall back silently to available GitNexus and DeepWiki tools, then `grep`/`find`. NEVER configure, activate,
+   or install Serena during review; reviewers are read-only.
 3. Problems surfaced → address (the current lead fixes them; never auto-apply the tool's suggestions) → re-verify
    (back to Phase 3).
 
@@ -212,7 +228,11 @@ Depth matches the task's risk:
         ordered?
    4. **Kick off the cross-check (gated, background) — apply `crosscheck`.** Confirm through the selected
       route that no earlier review is still in flight, then background **one** branch review over the whole
-      build diff. **Once, never per task.** It runs while the two axes do.
+      build diff. **Once, never per task.** It runs while the two axes do. In the reviewer brief, state: if
+      Serena is available and supports the file, confirm its active project matches the review checkout. If it
+      matches, verify callers and contracts with exposed read-only Serena tools. Otherwise, fall back silently
+      to available GitNexus and DeepWiki tools, then `grep`/`find`. NEVER configure, activate, or install Serena
+      during review; reviewers are read-only.
       Gate skip / neither tool available → note it and skip.
    5. **Barrier & address findings.** Collect all three, using the selected route's status/result mechanism for
       the cross-check; the barrier clears only once every worker this phase started has reported **and** been
