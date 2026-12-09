@@ -172,15 +172,18 @@ git ls-remote origin <base-branch>      # the remote's actual tip
 `refs/remotes/*` is a **cache, not the remote** — judge what the remote currently holds with `ls-remote` (or a
 fresh fetch), never from a tracking ref that may be hours old.
 
-**fixup — leave the fixups standing.** One per owning commit:
+**fixup — leave the fixups standing.** One per owning commit, using a Conventional-Commit-safe subject (`fix: fixup! <original commit subject>`) rather than bare `git commit --fixup=<target-sha>` (bare `fixup! ` fails per-commit Conventional Commits linters such as `commitsar` or `commitlint` in CI):
 
 ```bash
-git commit --fixup=<target-sha> -- <files>
+git commit -m "fix: fixup! $(git log -1 --format=%s <target-sha>)" -- <files>
 ```
 
-No rebase, so the push fast-forwards. An incremental reviewer (CodeRabbit, Copilot, GitHub's own
+(Pass `-s` / `--signoff` when the repository enforces DCO.)
+
+No rebase, so the push fast-forwards. An incremental reviewer (CodeRabbit, Copilot, OpenCodeReview, GitHub's own
 "changes since your last review") diffs against the commits it already saw — rewriting those throws the
-baseline away and re-reviews the whole PR.
+baseline away and re-reviews the whole PR. If the repo's lint gate skips commit-lint on a dirty tree, run
+that check once more after committing while the tree is clean.
 
 **fold — squash them in.** Interactive rebase prompts are unavailable in this harness, so drive it
 non-interactively with a no-op sequence editor:
