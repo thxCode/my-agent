@@ -5,7 +5,7 @@ Distilled from [addyosmani/agent-skills](https://github.com/addyosmani/agent-ski
 [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) (all MIT); see `CREDITS.md` for what
 came from where.
 
-Governs the **Standards** axis of `my-build`'s end-of-build review and `my-ship`'s branch review. The Spec
+Governs the **Standards** axis of `my-build`'s end-of-build review, `my-ship`'s branch review, and `my-review`'s PR/diff review. The Spec
 axis has its own contract in `roles/spec-reviewer.md`; that the two run in separate contexts and are never
 merged or re-ranked is `my-build`'s rule, not this file's.
 

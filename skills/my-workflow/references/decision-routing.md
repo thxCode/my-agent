@@ -32,6 +32,7 @@ If mode inspection fails, fall back to the lead rather than assuming permission 
 | `my-plan` | Screen compatibility and reliability risks; suggest review gates from the existing rubric. |
 | `my-build` | Select supporting skills; classify routine versus heavy review; screen the actual task diff. |
 | `my-ship` | Screen stale docs, ADR need, and commit-fold candidates; screen the actual branch or changed-scope diff. |
+| `my-review` | Screen the frozen diff with `review-diff` and classify review depth or candidate triage; never overrides explicit review scope or disclosure rules. |
 | `my-debug`, `my-triage` | Rank collected hypotheses and classify evidence gaps. The lead confirms the cause and verdict. |
 | `my-loop` | Classify candidate work and rank priorities within the charter. |
 | `my-crew`, `my-handoff` | Classify task and role candidates. The user chooses the agent and placement. |

@@ -71,7 +71,7 @@ inherits the active session configuration.
 available when the desired stage is already known. Skill bodies use the current user request as input and do not
 depend on legacy prompt placeholder expansion.
 
-`my-advisory`, `my-debug`, `my-refine`, `my-spec`, and `my-triage` are explicit-only. Their shared frontmatter
+`my-advisory`, `my-debug`, `my-refine`, `my-review`, `my-spec`, and `my-triage` are explicit-only. Their shared frontmatter
 expresses this for hosts that support it; each skill's `agents/openai.yaml` carries the Codex policy.
 The router preserves this boundary on every host.
 `my-workflow` may recommend these entries but does not enter them implicitly. Explicit `my-loop` invocation
@@ -86,6 +86,7 @@ includes its documented `my-spec` stage chain; an implicit match does not.
 - **`my-plan`** — turn a spec into a tracer-bullet task DAG and test plan.
 - **`my-build`** — implement the task list with TDD, one commit per task; `team` uses the portable team lane.
 - **`my-ship`** — run final validation, reconcile docs, tidy history, and prepare the PR.
+- **`my-review`** — review a PR, branch, or diff with project review skills, standalone impact rules, prior-review audit, separate upgrade compatibility risks, and confirmed GitHub comments.
 - **`my-advisory`** — add embargo, severity, release, credit, CVE, and publication discipline around the bug lane.
 - **`my-handoff`** — transfer ownership to another Orca window/worktree and stop.
 - **`my-crew`** — supervise Orca workers or coordinate a read-only review subagent.
