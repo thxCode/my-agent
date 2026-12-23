@@ -19,14 +19,12 @@ project instruction files, and surrounding code. **Verify before you commit.**
   comments, commits, docs) follow the project's conventions; talk to the user in their configured language.
 - **Style.** Write everything a human reads — the conversation with the user included — per
   `~/.agents/skills/my-workflow/references/writing-style.md` (80% ASD-STE100).
-- **Source lookup.** If Serena is available and supports the file, prefer its Language Server Protocol (LSP) tools for symbol lookup.
-  Before calling Serena, check whether the active session exposes Serena Model Context Protocol (MCP) tools under the host's naming.
-  If Serena is available and supports the file, confirm its active project matches the target checkout.
-  If activation is needed or that checkout cannot be confirmed, use the silent fallback.
-  If Serena is available, supports the file, and matches the checkout, use `get_symbols_overview`, `find_symbol`, and `find_referencing_symbols` for definitions, signatures, and callers.
+- **Source lookup & LSP tooling.** Before coding or testing, check whether the active session exposes any Language Server Protocol (LSP) Model Context Protocol (MCP) server (such as Serena) or LSP skill/tool under the host's naming.
+  If an LSP tool is available and workspace-bound, confirm its active project matches the target checkout.
+  If it matches and supports the file, prefer it for coding, testing, and symbol lookup — definitions, signatures, types, callers, diagnostics, and symbol-aware edits (`get_symbols_overview`, `find_symbol`, `find_referencing_symbols`, or the exposed LSP equivalents).
   If GitNexus is available, use it for repository-wide graph and flow exploration.
-  If Serena is unavailable or unsupported for the file, fall back silently to available GitNexus, DeepWiki, then `grep`/`find`.
-  NEVER configure, activate, or install Serena mid-build; it is optional.
+  If no LSP tool is available, activation is needed, the checkout cannot be confirmed, or the file is unsupported, fall back silently to available GitNexus, DeepWiki, then `grep`/`find`.
+  NEVER configure, activate, or install an LSP server or MCP mid-build; it is optional.
 
 ## Phase 1 — Resolve the target
 
@@ -80,7 +78,7 @@ project instruction files, and surrounding code. **Verify before you commit.**
 
    | Task nature | Skill |
    | --- | --- |
-   | Refactor (rename/extract/split/move) | If `gitnexus-refactoring` is available, load it first. If Serena is available and supports the file, inspect symbols and callers with `find_symbol` and `find_referencing_symbols`. |
+   | Refactor (rename/extract/split/move) | If `gitnexus-refactoring` is available, load it first. If a checkout-matched LSP MCP or skill supports the file, use it for symbol lookup, caller checks, and symbol-aware refactors. |
    | API / interface design | `api-and-interface-design` |
    | Risk item (flagged in target) | `crosscheck` — its spend gate already names a risk-flagged target |
    | Frontend / UI | `frontend-ui-engineering` |
@@ -95,10 +93,13 @@ project instruction files, and surrounding code. **Verify before you commit.**
 
 Do **one** pending task from the task list:
 
-1. Read its acceptance criteria; load relevant existing code, patterns, types. If Serena is available and supports
-   the file, inspect target symbol definitions, signatures, and callers with LSP tools. On the **first** task, if
+1. Read its acceptance criteria; load relevant existing code, patterns, types. If a checkout-matched LSP MCP or
+   skill supports the file, use it while coding and writing tests to inspect definitions, signatures, types,
+   callers, and diagnostics. On the **first** task, if
    `Status:` is still `Planned` (spec) / `Diagnosed` (debug), flip it to `Building` — saved with the task in 5.2.
-2. **TDD:** failing test (RED) → minimum to pass (GREEN) → full suite (regressions) → build.
+2. **TDD:** failing test (RED) → minimum to pass (GREEN) → full suite (regressions) → build. When an LSP MCP or
+   skill is available for the file, use its diagnostics and symbol/reference checks while writing tests and
+   fixing failures.
 3. **Conform:** follow Code Style & Boundaries plus applicable project instructions; match surrounding code; run lint/format (from
    Commands).
 4. **Simplicity & readability discipline (continuous, while coding — never overrides project instructions):**
@@ -109,8 +110,8 @@ Do **one** pending task from the task list:
      never instead: the smallest diff in the wrong place is a second bug.
    - **Simplify anti-patterns** — deep nesting → guard clauses / extract; long function → split by
      responsibility; nested ternary → if/else; generic names → descriptive; duplicated logic → shared function;
-     dead code → remove after confirming. If Serena is available and supports the file, inspect references with
-     `find_referencing_symbols` before deletions or shared-signature changes. For signature changes, update
+     dead code → remove after confirming. If a checkout-matched LSP MCP or skill supports the file, inspect references (such as
+     `find_referencing_symbols`) before deletions or shared-signature changes. For signature changes, update
      affected callers and preserve required compatibility. Before deletion, check dynamic and external
      consumers; an empty reference list alone does not prove code is unused.
    - **Never simplify away** — input validation, data-loss-preventing error handling, security, accessibility,
@@ -174,12 +175,12 @@ Depth matches the task's risk:
    diff (uncommitted until Phase 5) — select the route per `crosscheck`. Collect it **before committing this task** and reconcile per `crosscheck` (spot-check findings, **STOP and ask which to fix**, never
    auto-apply). This per-task heavy review is the **exception** to crosscheck's one-turn-per-stage ceiling
    — one review per heavy task, never concurrent. At the same threshold, if `gitnexus-impact-analysis` is
-   available, run one round on the changed symbols (what depends on them, what could break). If Serena is
-   available and supports the file, check changed symbol callers with `find_referencing_symbols`. In the
-   reviewer brief, state: if Serena is available and supports the file, confirm its active project matches the
-   review checkout. If it matches, verify callers and contracts with exposed read-only Serena tools. Otherwise,
-   fall back silently to available GitNexus and DeepWiki tools, then `grep`/`find`. NEVER configure, activate,
-   or install Serena during review; reviewers are read-only.
+   available, run one round on the changed symbols (what depends on them, what could break). If a checkout-matched LSP MCP or skill supports the file, check changed symbol callers (such as
+   `find_referencing_symbols`). In the reviewer brief, state: if an LSP MCP or skill (such as Serena) is
+   available and supports the file, confirm its active project matches the review checkout. If it matches,
+   verify callers and contracts with its exposed read-only tools. Otherwise, fall back silently to available
+   GitNexus and DeepWiki tools, then `grep`/`find`. NEVER configure, activate, or install an LSP server during
+   review; reviewers are read-only.
 3. Problems surfaced → address (the current lead fixes them; never auto-apply the tool's suggestions) → re-verify
    (back to Phase 3).
 
@@ -228,7 +229,7 @@ Depth matches the task's risk:
         ordered?
    4. **Kick off the cross-check (gated, background) — apply `crosscheck`.** Confirm through the selected
       route that no earlier review is still in flight, then background **one** branch review over the whole
-      build diff. **Once, never per task.** It runs while the two axes do. Include Heavy review's Serena
+      build diff. **Once, never per task.** It runs while the two axes do. Include Heavy review's read-only LSP
       reviewer-brief rules.
       Gate skip / neither tool available → note it and skip.
    5. **Barrier & address findings.** Collect all three, using the selected route's status/result mechanism for

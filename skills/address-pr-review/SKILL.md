@@ -150,9 +150,9 @@ One fact decides the mode: **does this round rewrite history regardless?**
 
 | Signal | Mode |
 | --- | --- |
-| The user asked to rebase onto the latest base, or the branch was already rebased this round | **fold** |
+| The user asked to rebase onto the latest base, or local `HEAD` already rewrote `origin/<branch>` (confirmed via `git fetch origin <branch>` and `git rev-list --left-right --oneline HEAD...FETCH_HEAD`) | **fold** |
 | Step 1's `mergeableState` is `DIRTY` (conflicts) or `BEHIND` (a protection rule demands up-to-date) | **fold** |
-| Otherwise — the norm, since this skill usually runs after `/my-ship` | **fixup** |
+| Otherwise — the norm, since this skill usually runs after `my-ship` | **fixup** |
 
 State which mode you picked and why before committing; the user can override.
 
@@ -312,5 +312,5 @@ Do not report pending or declined compatibility items as fixed or resolved.
 
 After a **fixup** run, name the fixups still standing and where they get folded: a repo that squash-merges
 absorbs them at merge, so nothing more is needed; a repo that rebase- or merge-commits needs them folded
-before merge — `/my-ship` step 5 does exactly that, or by hand with
-`GIT_SEQUENCE_EDITOR=true git rebase -i --autosquash <base>`.
+before merge — `my-ship` Phase 5.5 does that, or fold them manually with an interactive rebase
+(`fix: fixup!` subjects do not trigger Git's `--autosquash`).

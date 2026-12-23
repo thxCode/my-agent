@@ -64,7 +64,7 @@ stay in the suite, but its going red does not by itself become an issue.
 Every issue names its provenance in the body, in one line near the top:
 
 ```
-Provenance: measured | reported | inferred
+Provenance: measured | reported | irreversible | inferred
 ```
 
 **Measured** → the reproduction, precise enough that a second person gets the same reading:
@@ -77,6 +77,8 @@ Provenance: measured | reported | inferred
   the other branch.
 
 **Reported** → who, when, and what they were doing. Link the thread.
+
+**Irreversible** → the unrecoverable failure mode and the concrete code path or operation that triggers it.
 
 **Inferred** → the source of the inference (the code path, the upstream file and line, the table), **and one
 line per gate**: who would configure this, what the fix would ask of the user, and whether any test exercising

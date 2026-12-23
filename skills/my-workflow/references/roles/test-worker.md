@@ -1,6 +1,6 @@
 ---
 name: test-worker
-description: "Mechanically execute a bounded, pre-defined test recipe — a bare e2e/test suite command (make/npm/pytest…), or browser flows through whatever browser bridge the host has (per browser-testing) — and report pass/fail with evidence (failure output, console errors, screenshots). Observation only — never edits project files; fixes belong to the caller. NOT for project e2e skills that orchestrate subagents or need user confirmation (e.g. gpustack-operator-e2e) — those run in the main loop as designed. Used by my-ship Phase 2 as the no-project-skill fallback. Test execution & pass/fail verdicts belong here; write-capable mechanical edits belong to fast-worker."
+description: "Mechanically execute a bounded, pre-defined test recipe — a bare e2e/test suite command (make/npm/pytest…), or browser flows through whatever browser bridge the host has (per browser-testing) — and report pass/fail with evidence (failure output, console errors, screenshots). Observation only — never edits project files; fixes belong to the caller. NOT for project e2e skills that orchestrate subagents or need user confirmation — those run in the main loop as designed. Used by my-ship Phase 2 as the no-project-skill fallback. Test execution & pass/fail verdicts belong here; write-capable mechanical edits belong to fast-worker."
 ---
 
 # test-worker

@@ -88,7 +88,7 @@ dimension that depends on another's answer belongs in a later round, not this li
 **1.5 — Mode gate (the plan checkpoint).** The plan now exists (the dimensions) but **no outbound retrieval has
 happened yet**. Present a compact research plan,
 then let the user choose how it runs. **Skip this gate** — defaulting to **auto** — only when `approval=` was
-pre-set in `args`, when `mode=long-run`, or when `AskUserQuestion` isn't available (headless); note the chosen
+pre-set in `args`, when `mode=long-run`, or in headless/non-interactive runs; note the chosen
 mode in the first digest either way.
 
 Show the plan:
@@ -101,7 +101,7 @@ Show the plan:
     …
   budget:      round cap 15 / 30 min · cost ceiling 70/85/95%
 ```
-Then call `AskUserQuestion` with two options:
+Ask the user to pick one of two options:
 - **Auto mode** *(recommended)* — fan out and run to completion unattended; after this, the per-round digest is
   the only thing you'll see until the report is ready.
 - **Manual approve mode** — before *every* retrieval round (the outbound WebSearch/WebFetch fan-out), pause and
@@ -132,7 +132,7 @@ round's plan and wait — this is the recurring half of the mode gate:
   dimension A — queries: <q…>   · sources: <…>
   dimension B — queries: <q…>   · sources: <…>
 ```
-`AskUserQuestion` options:
+Options:
 - **Run this round** *(recommended)* — launch the fan-out exactly as shown.
 - **Edit / drop** — reword queries or drop a dimension (via "Other" / notes), then re-present this gate.
 - **Switch to auto** — set `approval:"auto"` and stop gating; run the rest to completion.
@@ -311,5 +311,5 @@ unchanged. **Read
 4. `digests.jsonl` has one entry per round (durable observability).
 5. Stop reason in `state.json` matches reality (saturation / cost / cap / stuck / failure).
 6. If a review route was available, the digest's `cross-check:` line records the outcome (claims reviewed +
-   corrections folded) or why it was skipped (cost / type); folded corrections were adjudicated against the
+   corrections folded) or why it was skipped (selection / cost / type); folded corrections were adjudicated against the
    source, not pasted from the reviewer.

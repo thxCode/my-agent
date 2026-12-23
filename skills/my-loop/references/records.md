@@ -89,7 +89,7 @@ every negative assertion says how it was checked. Remove stale phase detail afte
 ```
 
 An issue's `Assigned to` is never blank. Use a stable local ID until an external issue exists, then retain the
-local ID as an alias. Distinguish measured, reported, and inferred findings. Do not mark a task complete from a
+local ID as an alias. Distinguish measured, reported, irreversible, and inferred findings. Do not mark a task complete from a
 handback alone; compare the actual target, diff, tests, PR, and runtime completion record.
 
 Resource rows describe access and limits, never credential values. Update a row when a resource is granted,

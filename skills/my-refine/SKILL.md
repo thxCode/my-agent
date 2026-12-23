@@ -28,7 +28,7 @@ instrument for that second question, and running it is a separate job.
 
 1. **Resolve the target.**
    - **Empty** → the whole family: every `SKILL.md` this repository **tracks** under `~/.agents/skills/`,
-     plus `~/.agents/skills/my-workflow/references/**/*.md`, `~/.agents/skills/my-workflow/evals/**/*.md`,
+     plus `~/.agents/skills/*/references/**/*.md`, `~/.agents/skills/my-workflow/evals/**/*.md`,
      and `~/.agents/agents/*.md`. Tracked is the test because a third-party installer's skill is untracked
      and not ours to edit; `git ls-files skills` draws the line. Read them **all in one pass** — a cross-file
      probe needs the whole set in view at once.

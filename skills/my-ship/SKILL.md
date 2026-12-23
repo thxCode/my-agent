@@ -44,9 +44,10 @@ project conventions (target **Code Style** & **Boundaries** when present, applic
    `~/.agents/skills/my-workflow/references/compaction.md`.
 6. **Kick off the ship-time cross-check (gated, background) — apply `crosscheck`.**
    Use the selected `crosscheck` route's status mechanism to adopt any review already in flight —
-   **never launch a second** — and barrier on any job `my-build` left running. **De-dup:** if
-   `my-build` already reviewed exactly these commits and nothing has changed the diff, **don't spend
-   now** — defer to the Phase 5 barrier, which reviews only what Phases 2–4 change (e2e fixes).
+   **never launch a second** — and barrier on any job `my-build` left running. **De-dup:** if the current session or resume checkpoint (`compaction.md`) records a completed `my-build`
+   cross-check for this exact `HEAD` SHA and the diff is unchanged, **don't spend now** — defer to the Phase 5
+   barrier, which reviews only what Phases 2–4 change (e2e fixes). Without that observable record, treat the
+   branch as unreviewed or ask the user.
    Otherwise (no-target mode, or the branch was never reviewed) background **one** branch review against
    `<base>` (an adversarial approach review if the build was **Risk**-flagged), carrying
    `~/.agents/skills/my-workflow/references/review-doctrine.md` so a branch reviewed here is held to the

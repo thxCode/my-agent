@@ -40,7 +40,7 @@ finding flips to `verified` only when the refutation attempt fails on the eviden
 A reviewer receives the raw claims and source evidence, without the producer's conclusion. An independent
 context can expose mistaken claims even when the reviewer inherits the current model.
 
-- **When.** A review route is available, the cost verdict is `ok`/`warn`, and the work is
+- **When.** A reviewer was selected at kickoff, the cost verdict is `ok`/`warn`/`unknown`, and the work is
   **load-bearing / code-grounded** (`file:line` claims, drives a spec/implementation, or otherwise high-stakes).
   Use it for those findings during a verify round, and as the **pre-finalize report pass** (SKILL.md step 6.5).
   Lightweight reports don't auto-trigger.

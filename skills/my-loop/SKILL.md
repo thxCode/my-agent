@@ -94,7 +94,7 @@ ledgers, handback fields, and the checks at each stage gate.
    issues and dependencies. Write a cold-start `HANDOFF.md` with report and PoC conclusions, evidence paths,
    owned paths, accepted decisions, acceptance checks, environment, exclusions,
    exact authorization, escalation triggers, review budget, and required handback path. Name any issue assigned
-   to this spec and whether it is to be fixed or re-evaluated. Serialize specs whose planned owned paths
+   to this spec and whether to fix or re-evaluate it. Serialize specs whose planned owned paths
    overlap; recompute that overlap if a plan changes its owned paths.
    Apply the reference boundary beside the HANDOFF template in [records.md](references/records.md).
 2. For supervised windows, follow `my-crew` and the current

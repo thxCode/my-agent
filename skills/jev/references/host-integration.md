@@ -98,8 +98,9 @@ python3 ~/.agents/skills/jev/scripts/jev_cli.py mode status           # Inspect 
 }
 ```
 
-`review-diff` and `route` honor `enabled` and their `positions` flag. `batch` runs only as an explicit call, so
-`positions.batch` has no effect.
+`review-diff` and `route` honor `enabled` and their `positions` flag in the CLI. `eval` and `batch` do not
+enforce those switches themselves; automatic callers check `enabled` and `positions` via `mode status` before
+calling them.
 
 ## 4. Optional Hook Wiring for Automatic Per-Turn Routing & Verification
 

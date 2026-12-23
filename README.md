@@ -71,11 +71,10 @@ inherits the active session configuration.
 available when the desired stage is already known. Skill bodies use the current user request as input and do not
 depend on legacy prompt placeholder expansion.
 
-`my-advisory`, `my-debug`, `my-refine`, `my-review`, `my-spec`, and `my-triage` are explicit-only. Their shared frontmatter
+`my-advisory`, `my-debug`, `my-refine`, `my-review`, and `my-triage` are explicit-only. Their shared frontmatter
 expresses this for hosts that support it; each skill's `agents/openai.yaml` carries the Codex policy.
 The router preserves this boundary on every host.
-`my-workflow` may recommend these entries but does not enter them implicitly. Explicit `my-loop` invocation
-includes its documented `my-spec` stage chain; an implicit match does not.
+`my-workflow` may recommend these entries but does not enter them implicitly.
 
 ## Lifecycle
 
